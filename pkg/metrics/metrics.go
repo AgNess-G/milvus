@@ -18,7 +18,7 @@ package metrics
 
 import (
 	// #nosec
-	_ "net/http/pprof"
+	// _ "net/http/pprof" removing to avoid vulnerability
 
 	"github.com/prometheus/client_golang/prometheus"
 )

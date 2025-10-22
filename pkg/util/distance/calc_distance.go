@@ -133,8 +133,8 @@ func CalcFloatDistance(dim int64, left, right []float32, metric string) ([]float
 	// Multi-threads to calculate distance. TODO: avoid too many go routines
 	var waitGroup sync.WaitGroup
 	CalcWorker := func(index int64) {
+		defer waitGroup.Done() //To ensure Done() is always called
 		CalcFFBatch(dim, left, index, right, metricUpper, &distArray)
-		waitGroup.Done()
 	}
 	for i := int64(0); i < leftNum; i++ {
 		waitGroup.Add(1)
